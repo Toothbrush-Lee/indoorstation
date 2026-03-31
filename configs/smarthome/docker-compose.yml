@@ -1,0 +1,21 @@
+services:
+  # 1. 消息中间件：用于 Python 脚本和 HA 通讯
+  mosquitto:
+    image: eclipse-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  # 2. 核心大脑：Home Assistant
+  homeassistant:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+    volumes:
+      - ./ha_config:/config  # 配置文件都在这，方便备份
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    network_mode: host  # 必须使用 host 模式以便发现局域网设备(如小米插座)

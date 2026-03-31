@@ -1,0 +1,31 @@
+[Unit]
+Description=Indoor Station Monitoring Service
+# 等待网络和Docker准备好（因为要连数据库）
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+# 用户设置
+User=pi
+Group=pi
+
+# --- 关键修改点 ---
+# 指定脚本所在的文件夹
+WorkingDirectory=/home/pi/indoorstation
+
+# 启动命令
+# 假设您的脚本名叫 monitor.py (如果叫其他名字请修改这里)
+# -u 参数用于实时输出日志，不缓存
+ExecStart=/usr/bin/python3 -u monitor.py
+
+# --- 守护进程设置 ---
+# 如果挂了，5秒后自动重启
+Restart=always
+RestartSec=5
+
+# 日志设置
+StandardOutput=inherit
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target

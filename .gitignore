@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+myenv/
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific - data directories
+configs/influxdb_data/
+configs/grafana_data/
+configs/db_backups/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+secrets.yaml
+.env
+*.key
+
+# Lock files (uv manages this)
+uv.lock
+
+# Home Assistant runtime files
+configs/smarthome/ha_config/*.log*
+configs/smarthome/ha_config/*.db*
+configs/smarthome/ha_config/.ha_run.lock
+configs/smarthome/ha_config/__pycache__/
+configs/smarthome/ha_config/.storage/

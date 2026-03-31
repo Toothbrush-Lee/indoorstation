@@ -1,0 +1,58 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+mqtt:
+  sensor:
+    # --- I2C 环境数据 ---
+    - name: "Bedroom Temperature"
+      state_topic: "home/bedroom/environment"
+      unit_of_measurement: "°C"
+      value_template: "{{ value_json.temperature }}"
+      device_class: temperature
+      unique_id: "env_temp_001"
+
+    - name: "Bedroom Humidity"
+      state_topic: "home/bedroom/environment"
+      unit_of_measurement: "%"
+      value_template: "{{ value_json.humidity }}"
+      device_class: humidity
+      unique_id: "env_hum_001"
+      
+    - name: "Bedroom Pressure"
+      state_topic: "home/bedroom/environment"
+      unit_of_measurement: "hPa"
+      value_template: "{{ value_json.pressure }}"
+      device_class: pressure
+      unique_id: "env_pres_001"
+
+    - name: "Bedroom Light"
+      state_topic: "home/bedroom/environment"
+      unit_of_measurement: "lx"
+      value_template: "{{ value_json.lux }}"
+      device_class: illuminance
+      unique_id: "env_lux_001"
+
+    # --- CO2 传感器 ---
+    - name: "Bedroom CO2"
+      state_topic: "home/bedroom/co2"
+      unit_of_measurement: "ppm"
+      value_template: "{{ value_json.co2 }}"
+      device_class: carbon_dioxide
+      unique_id: "sc8_co2_001"
+
+    # --- PM 传感器 ---
+    - name: "Bedroom PM2.5"
+      state_topic: "home/bedroom/air_quality"
+      unit_of_measurement: "µg/m³"
+      value_template: "{{ value_json.pm2_5 }}"
+      device_class: pm25
+      unique_id: "pms_pm25_001"
