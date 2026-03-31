@@ -51,7 +51,20 @@ cd ../..
 # 6. 创建 systemd 服务
 echo ""
 echo "🔧 配置系统服务..."
-sudo cp configs/indoor-station.service /etc/systemd/system/
+
+# 修改 service 文件中的用户名为当前用户
+CURRENT_USER=$(whoami)
+CURRENT_HOME=$HOME
+CURRENT_PATH=$(pwd)
+
+# 复制并修改 service 文件
+sed -e "s|User=pi|User=${CURRENT_USER}|g" \
+    -e "s|Group=pi|Group=${CURRENT_USER}|g" \
+    -e "s|WorkingDirectory=/home/pi/indoorstation|WorkingDirectory=${CURRENT_PATH}|g" \
+    -e "s|/home/pi/.local/bin/uv|${CURRENT_HOME}/.local/bin/uv|g" \
+    -e "s|UV_PROJECT_ENVIRONMENT=/home/pi/indoorstation/.venv|UV_PROJECT_ENVIRONMENT=${CURRENT_PATH}/.venv|g" \
+    configs/indoor-station.service | sudo tee /etc/systemd/system/indoor-station.service > /dev/null
+
 sudo systemctl daemon-reload
 sudo systemctl enable indoor-station
 
@@ -65,4 +78,5 @@ echo "1. 编辑 src/monitor.py 配置传感器参数"
 echo "2. 访问 http://localhost:3000 配置 Grafana"
 echo "3. 启动服务：sudo systemctl start indoor-station"
 echo "4. 查看状态：sudo systemctl status indoor-station"
+echo "5. 查看日志：journalctl -u indoor-station -f"
 echo ""

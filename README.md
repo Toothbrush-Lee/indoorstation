@@ -1,6 +1,6 @@
 # 树莓派室内监测站 (Raspberry Pi Indoor Monitoring Station)
 
-一个基于树莓派的多功能室内环境监测系统，可监测温度、湿度、气压、光照、CO2、PM2.5/PM10 和噪声水平。
+一个基于树莓派的多功能室内环境监测系统，可监测温度、湿度、气压、光照、CO2、PM2.5/PM10、VOC、NOx 和噪声水平。
 
 ## 功能特性
 
@@ -67,7 +67,7 @@ cd indoorstation
 ### 2. 安装依赖（使用 uv）
 
 ```bash
-# 安装 uv（如果未安装）
+# 安装 uv（一个现代的 All-in-one Python 环境管理工具）
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # 创建虚拟环境并安装依赖
@@ -77,7 +77,7 @@ uv sync
 uv sync --python 3.10
 ```
 
-### 3. 启动数据库和可视化服务
+### 3. 启动数据库和可视化服务（需要环境有 docker）
 
 ```bash
 cd configs/docker
@@ -154,20 +154,32 @@ DB_NAME = 'sensor_data'
 ### 系统服务（开机自启）
 
 ```bash
-# 复制服务文件
+# 1. 首次运行前，先创建虚拟环境
+uv sync
+
+# 2. 复制服务文件
 sudo cp configs/indoor-station.service /etc/systemd/system/
 
-# 修改用户配置（如需）
+# 3. 修改用户配置（如果需要）
+# 编辑 User/Group 和 WorkingDirectory 路径
 sudo nano /etc/systemd/system/indoor-station.service
 
-# 启用服务
+# 4. 启用服务（开机自启动）
 sudo systemctl daemon-reload
 sudo systemctl enable indoor-station
 sudo systemctl start indoor-station
 
-# 查看状态
+# 5. 查看状态
 sudo systemctl status indoor-station
+
+# 6. 查看日志
+journalctl -u indoor-station -f
 ```
+
+**注意**：service 文件使用 `uv run` 命令，确保：
+- uv 已安装（`curl -LsSf https://astral.sh/uv/install.sh | sh`）
+- uv 在 PATH 中（通常位于 `~/.local/bin/uv`）
+- 已在项目目录下运行过 `uv sync` 创建虚拟环境
 
 ## 数据流
 

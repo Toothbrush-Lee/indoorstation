@@ -1,6 +1,6 @@
 [Unit]
 Description=Indoor Station Monitoring Service
-# 等待网络和Docker准备好（因为要连数据库）
+# 等待网络和 Docker 准备好（因为要连数据库）
 After=network.target docker.service
 Requires=docker.service
 
@@ -9,23 +9,23 @@ Requires=docker.service
 User=pi
 Group=pi
 
-# --- 关键修改点 ---
 # 指定脚本所在的文件夹
 WorkingDirectory=/home/pi/indoorstation
 
-# 启动命令
-# 假设您的脚本名叫 monitor.py (如果叫其他名字请修改这里)
-# -u 参数用于实时输出日志，不缓存
-ExecStart=/usr/bin/python3 -u monitor.py
+# 使用 uv 运行（uv 会自动激活虚拟环境）
+# 确保 uv 在 PATH 中，使用绝对路径更可靠
+ExecStart=/home/pi/.local/bin/uv run --frozen python src/monitor.py
 
-# --- 守护进程设置 ---
-# 如果挂了，5秒后自动重启
+# 设置环境变量（可选，确保 uv 能找到虚拟环境）
+Environment="UV_PROJECT_ENVIRONMENT=/home/pi/indoorstation/.venv"
+
+# 守护进程设置
 Restart=always
 RestartSec=5
 
 # 日志设置
-StandardOutput=inherit
-StandardError=inherit
+StandardOutput=journal
+StandardError=journal
 
 [Install]
 WantedBy=multi-user.target
